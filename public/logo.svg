@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 56" fill="none" role="img" aria-label="Pixelytics Solutions">
+  <rect x="2" y="6" width="44" height="44" rx="11" fill="#141413" stroke="#E8590C" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="11" y="29" width="6" height="12" rx="1.5" fill="#E8590C" fill-opacity="0.45"/>
+  <rect x="20" y="22" width="6" height="19" rx="1.5" fill="#E8590C" fill-opacity="0.82"/>
+  <rect x="29" y="14" width="6" height="27" rx="1.5" fill="#E8590C"/>
+  <rect x="29" y="14" width="6" height="6" rx="1.5" fill="#FDBA74"/>
+  <path d="M12 24L21 17L27 20L35 12" stroke="#FDBA74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="29" fill="#141413" font-family="Manrope, Inter, sans-serif" font-weight="700" font-size="18" letter-spacing="-0.02em">Pixelytics</text>
+  <text x="148" y="29" fill="#E8590C" font-family="Manrope, Inter, sans-serif" font-weight="700" font-size="18" letter-spacing="-0.02em">Solutions</text>
+  <text x="58" y="44" fill="#6E6B66" font-family="Inter, sans-serif" font-weight="500" font-size="9.5" letter-spacing="0.06em">DATA ANALYTICS &amp; AI/ML SOLUTIONS</text>
+</svg>

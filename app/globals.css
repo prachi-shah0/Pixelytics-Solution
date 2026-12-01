@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-warm text-charcoal font-sans text-base antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E8590C;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: rgba(232, 89, 12, 0.2);
+    color: #141413;
+  }
+}
+
+.bg-hero-gradient {
+  background: radial-gradient(circle at 82% 18%, rgba(232, 89, 12, 0.24) 0%, rgba(232, 89, 12, 0.04) 38%, transparent 65%),
+    linear-gradient(135deg, #141413 0%, #1B1816 58%, #2E180D 100%);
+}
+
+.bg-cta-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(232, 89, 12, 0.26) 0%, transparent 60%),
+    linear-gradient(135deg, #141413 0%, #1F1915 62%, #33190B 100%);
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(250, 247, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 247, 242, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(253, 186, 116, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Motion Graphics: Fluid Mesh Drift, SVG Animated Beams, Rising Pixel Motes, Shimmer Sweep */
+@keyframes meshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes beamFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beamFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 240;
+  }
+}
+
+@keyframes pixelRise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(6px, -38px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-mesh-drift {
+  animation: meshDrift 16s ease-in-out infinite;
+}
+
+.animate-beam-flow {
+  stroke-dasharray: 44 196;
+  animation: beamFlow 3.4s linear infinite;
+}
+
+.animate-beam-flow-slow {
+  stroke-dasharray: 38 202;
+  animation: beamFlow 4.6s linear infinite;
+}
+
+.animate-beam-flow-reverse {
+  stroke-dasharray: 42 198;
+  animation: beamFlowReverse 3.8s linear infinite;
+}
+
+.animate-pixel-rise {
+  animation: pixelRise 7s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 28s linear infinite;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: sheenSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter,
+  .animate-mesh-drift,
+  .animate-beam-flow,
+  .animate-beam-flow-slow,
+  .animate-beam-flow-reverse,
+  .animate-pixel-rise,
+  .animate-orbit-slow,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-pulse-soft,
+  .animate-marquee,
+  .animate-shimmer {
+    animation: none !important;
+  }
+  .btn-sheen:hover::after {
+    animation: none !important;
+  }
+}
